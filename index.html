@@ -8,6 +8,11 @@
     </title>
   </head>
   <body>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+  </nav>
      <header>
        <h2>OM MAURYA</h2> 
         <p>FULLSTACK DEVELOPMENT</p>
@@ -65,6 +70,8 @@
         id="name"
         placeholder="Name"
         required
+        min="2";
+        maxlength="15"
         >
         <br>
         <label for = "email">Email : </label>
@@ -73,6 +80,7 @@
         id="email"
         placeholder="Email address"
         required
+        
         >
         <br>
         <label for = "age">Age : </label>
@@ -81,6 +89,8 @@
         id="age"
         placeholder="age"
         required
+        min="12"
+        maxlength="100"
         >
       </form>
     </section>
