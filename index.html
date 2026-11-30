@@ -1,25 +1,70 @@
 <!DOCTYPE html >
 <html lang ="en">
-  <head>
+  <head >
+   <link rel="stylesheet" href="styles.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title link rel= "style"  href="styles.css">   
+    <title > 
           MY PROFILE
     </title>
   </head>
   <body >
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-  </nav>
-     <header>
-       <h2 class="h2">OM MAURYA</h2> 
-        <p>FULLSTACK DEVELOPMENT</p>
-        <img src="om.jpg"width="180" height="200" alt="om maurya">
-     </header>
+    <div class="nav" >   
+         <div >
+            <a class="aboutnavv1" href="#about">About</a>
+         </div>
+         <div>
+            <a class="skillsnavv2" href="#skills">Skills</a>
+         </div>
+         <div>
+            <a class="contactnavv3" href="#contact">Contact</a>
+         </div>
+    </div>
+    <hr>
+    
+    <header>
+      <section>
+          <div class="photo">
+  
+              <h2 class="h3">OM MAURYA</h2>
+  
+              <p class="p1">FULLSTACK DEVELOPMENT</p>
+  
+              <div class="profile-content">
+  
+                  <div class="photowrite">
+                      <table class="table1">
+                          <tr>
+                              <th>Name</th>
+                              <th>Age</th>
+                              <th>Course</th>
+                          </tr>
+  
+                          <tr>
+                              <td>Om</td>
+                              <td>22</td>
+                              <td>B.Tech</td>
+                          </tr>
+  
+                          <tr>
+                              <td>Rahul</td>
+                              <td>21</td>
+                              <td>BCA</td>
+                          </tr>
+                      </table>
+                  </div>
+  
+                  <div class="photo1">
+                      <img src="om.jpg" alt="om maurya">
+                  </div>
+  
+              </div>
+  
+          </div>
+      </section>
+  </header>
        <hr>
-          <section>
+          <section class="about">
             <h2>
              About me
             </h2>
@@ -29,39 +74,62 @@
               I am learning web development.
             </p>
           </section>
-        <section>
           <hr>
-          <h2>My Skills </h2>
-          <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JAVASCRIPT</li>
-          </ul>
+        <section class="skills">
+          <h2 >My Skills </h2>
+          <div class="skills-content">
+          
+            <div class="frontend">
+              <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JAVASCRIPT</li>
+              </ul>
+            </div>
+          <div class="backend">
+            <ul>
+              <li>React JS</li>
+              <li>Node JS</li>
+              <li>Mongodb</li>
+            </ul>
+          </div>
+          </div>
         </section>
+
         <hr>
-          <section>
-            <h2>My project </h2>
-             
+          <section class="project">
+            <h2>My project</h2>
+            <div class="projects">
+              <div class="project1">
+              <ul>
+                <li>Buynora <a href ="https://buynora.vercel.app/" target="_blank" >link</a></li>
+                  <li>Agripulse <a href ="https://agri-moist-soil-dashboard.vercel.app/dashboard" target="_blank" >link</a></li>
+                  <li>Aktu counsilling site <a href = "https://aktu-counselling-helper.vercel.app/" target ="_blank">link</a></li>
+              </ul>
+              </div>
+
+              <div class="project2">
               <ul>
                 <li>Buynora <a href ="https://buynora.vercel.app/" target="_blank" >link</a></li>
                
                   <li>Agripulse <a href ="https://agri-moist-soil-dashboard.vercel.app/dashboard" target="_blank" >link</a></li>
                   <li>Aktu counsilling site <a href = "https://aktu-counselling-helper.vercel.app/" target ="_blank">link</a></li>
               </ul>
-           
+              </div>
+            </div>
           </section>
-     
-     <section>
-        <hr>
-         <h2> My Github </h2>
+          <hr>
+     <section class="github">
+        
+         <h2 class="h2"> My Github </h2>
          <a href="https://github.com/ommaurya2580-beep" target="_blank"> Visit my github </a>
-         <br>
+         <br><br>
          <a href="ommaurya2580@gmail.com" target="_blank">Official mail : ommaurya2580@gmail.com.
-           <br>
+           <br><br>
            <a href="+91 6306211956" target="_blank">Mobile no : 6306211956
     </section>
 <hr>
-    <section>
+    <section class ="Connect">
       <h2>Connect with us</h2>
       <form>
         <label for ="Name">Name :</label> 
@@ -73,7 +141,7 @@
         min="2";
         maxlength="15"
         >
-        <br>
+        <br><br>
         <label for = "email">Email : </label>
         <input
         type="email"
@@ -82,7 +150,7 @@
         required
         
         >
-        <br>
+        <br><br>
         <label for = "age">Age : </label>
         <input
         type="number"
@@ -94,18 +162,19 @@
         >
       </form>
     </section>
-    
-    <p>Select Gender:</p>
+   
+    <hr>
+    <p >Select Gender:</p>
 
-        <input type="radio" id="male" name="gender" value="male">
+        <input type = "radio" id="male" name="gender" value="male">
 
-        <label for="male">Male</label>
+        <label  for = "male">Male</label>
 
-        <input type="radio" id="female" name="gender" value="female">
+        <input type = "radio" id="female" name="gender" value="female">
 
-        <label for="female">Female</label>
-        <br>
-        <p>Select Skills:</p>
+        <label  for = "female">Female</label>
+        <br><br>
+        <p >Select Skills:</p>
 
         <input type="checkbox" id="html" value="html">
 
@@ -121,16 +190,18 @@
 
         <br><br>
 
-        <label for="resume">Upload Resume:</label>
+        <label  for="resume">Upload Resume:</label>
 
         <input type="file" id="resume">
-        <br>
-        <br>
+
+        <br><br>
+        
         <button type="submit">submit</button>
 
         <button type="reset">Reset</button>
+        <br><br>
         <hr>
-        <table >
+        <table class="table" >
 
           <tr>
               <th>Name</th>
