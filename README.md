@@ -1,3 +1,4 @@
-# projects-with-js
-
-[Edit in StackBlitz next generation editor ⚡️](https://stackblitz.com/~/github.com/ommaurya2580-beep/projects-with-js)
+export function checkHealth(val: any) {
+  const status = val === true;
+  return status;
+}
