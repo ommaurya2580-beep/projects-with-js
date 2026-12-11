@@ -6,7 +6,7 @@ export function checkHealth(val: any) {
 
 <!-- cadence-audit:start -->
 ## Cadence Maintenance Notes
-### Automated Review: `src/index.ts`
-- **Summary:** Use strict equality and remove redundant boolean conversion in checkHealth
-- **Details:** Using loose equality (== true) is a logic/type-coercion risk in TypeScript and can lead to unexpected behavior if truthy values other than boolean true are passed. Furthermore, comparing a boolean against true is redundant since the value is already a boolean or can be coerced safely.
+### Automated Review: `README.md`
+- **Summary:** Fix health check logic and TypeScript types for strict boolean evaluation
+- **Details:** The function uses loose equality (`== true`) which can lead to unexpected type coercion issues, and uses `any` instead of proper typing. Furthermore, the provided code snippet does not match a markdown file, but represents a TypeScript utility that needs hardening.
 <!-- cadence-audit:end -->
