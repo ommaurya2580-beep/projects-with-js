@@ -7,6 +7,6 @@ export function checkHealth(val: any) {
 <!-- cadence-audit:start -->
 ## Cadence Maintenance Notes
 ### Automated Review: `README.md`
-- **Summary:** Fix health check logic and add TypeScript type safety for strict boolean validation
-- **Details:** The function uses loose equality (==) which can lead to unexpected type coercion (e.g., checkHealth(1) or checkHealth('true')), and uses the outdated 'var' keyword instead of 'const'.
+- **Summary:** The function `checkHealth` is documented as part of a README but has no doc comments, and type safety is not enforced, which can lead to unexpected behavior due to the use of `any`.
+- **Details:** The function uses `any` type instead of a more specific type (like `boolean`) to enforce type safety, leading to potential misuse. It should enforce a specific input type to avoid unexpected behavior.
 <!-- cadence-audit:end -->
