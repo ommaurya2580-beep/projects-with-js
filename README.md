@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Misaligned interface: file is named README.md but contains TypeScript code; also, function uses `any` and loose equality, creating type-safety and edge-case risks. -->
-<!-- Why: A file named README.md should contain markdown documentation, not TypeScript source code. Placing a function `checkHealth` inside README.md will not be compiled, exported, or tested. Additionally, `val == true` uses loose equality which can lead to subtle bug where `val` can be a truthy non-boolean value (like `1`, `"true"`), and the `any` type prevents TypeScript from catching misuse. -->
+<!-- [Cadence Suggestion] Fix health check logic bug and document return type -->
+<!-- Why: The function uses loose equality (==) which can lead to unexpected type coercion and edge-case risks with truthy values, and the provided code actually represents a TypeScript function rather than a markdown README, requiring correction to robust strict equality (===). -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
