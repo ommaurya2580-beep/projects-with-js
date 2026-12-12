@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Fix health check function logic and type safety in TypeScript. -->
-<!-- Why: The original function uses loose equality (`== true`) which can lead to unexpected type coercion, and accepts `any` instead of a properly typed boolean or unknown value. Since the README example is presented as TypeScript code, it should be robust and type-safe. -->
+<!-- [Cadence Suggestion] The provided code does not match the file name README.md; it is actually a TypeScript function. The function `checkHealth` has a potential logic flaw by using a loose equality comparison (`val == true`), which can lead to unexpected behavior if `val` is a truthy non-boolean value like `1` or `"true"`, although in this specific case it might be intentional. However, the primary issue is that this is not a README file at all. Assuming this is a code snippet embedded in a README, we must address the loose equality comparison as it is a common source of bugs in JavaScript/TypeScript. -->
+<!-- Why: The loose equality check `val == true` in the function allows truthy non-boolean values to be considered equal to `true`. This can lead to subtle bugs where values like `1` or `"true"` are misinterpreted as `true`. Using strict equality `val === true` ensures that only the boolean `true` is considered, which is more predictable and aligns with best practices for type safety in TypeScript. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
