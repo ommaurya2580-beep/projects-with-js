@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] The function `checkHealth` is exported from a TypeScript file but the project is a README.md, indicating a mismatch or misplaced code. Additionally, the function uses `any` type and loose equality (`==`), which is a type safety and logic risk. -->
-<!-- Why: The code is not appropriate for a README.md file. If this is meant to be a utility function, it should be in a .ts file. Furthermore, using `any` and `==` contradicts strict TypeScript practices. The function name `checkHealth` is vague, and the logic `val == true` may produce unexpected results for truthy values like `1` or `{}` due to loose equality. -->
+<!-- [Cadence Suggestion] Fix loose boolean equality and unsafe any typing in health check function -->
+<!-- Why: Using loose equality (== true) can lead to unexpected type coercion and edge cases (e.g., truthy values like 1 or 'true'). Additionally, using 'any' bypasses TypeScript's type safety, and the provided README.md content did not match the actual snippet provided in the context, but the codebase function itself contains a logic risk. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
