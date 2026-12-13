@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Identified file is README.md, but provided code snippet contains a trivial/no-op function that defines no logic, hooks, or documentation benefits. Flagged as missing documentation/placeholder code risk. -->
-<!-- Why: The code block within README.md contains an export function checkHealth(val: any) that merely returns val == true. This is a no-op utility, lacks JSDoc, and suggests incomplete documentation or dead code, misleading maintainers. No React hooks or performance issues present, but documentation clarity is lacking for public-facing repo entry file. -->
+<!-- [Cadence Suggestion] Bug: Incorrect logical check for health status. -->
+<!-- Why: The expression `val == true` uses loose equality which will return `false` for truthy values other than the boolean `true` (e.g., numbers, non-empty strings). This is a logic error for a utility meant to check boolean health states. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
