@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Bug: Incorrect logical check for health status. -->
-<!-- Why: The expression `val == true` uses loose equality which will return `false` for truthy values other than the boolean `true` (e.g., numbers, non-empty strings). This is a logic error for a utility meant to check boolean health states. -->
+<!-- [Cadence Suggestion] The `checkHealth` function uses loose equality (`==`) for boolean check, which can lead to unexpected type coercions and false positives (e.g., non-empty strings like `'false'` evaluate to true). Additionally, the function signature accepts `any`, which is unsafe for a health check that should strictly validate a boolean type. The file, named `README.md`, contains executable code rather than documentation, serving as an extreme red flag for maintenance and project structure. -->
+<!-- Why: 1. **Type Safety/Loose Equality**: `val == true` is dangerous. In JavaScript/TypeScript, `anyNonEmptyString == true` is `true`, and `1 == true` is `true`. A health check should strictly expect a boolean. 2. **Wrong File Type**: The filename is `README.md`, which should contain markdown documentation, not a TypeScript/JavaScript module export. Placing code in a markdown file breaks standard tooling, CI/CD pipelines, and code readability. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
