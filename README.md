@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] The function `checkHealth` misuses loose equality to determine a boolean status, which can lead to unexpected behavior when `val` is not strictly `true`. -->
-<!-- Why: Using `val == true` coerces `val` to a boolean, which may not be the intended behavior. For example, `checkHealth(1)` would return `true`, which is likely not desired. Additionally, the function name and implementation suggest it should check for a strict boolean `true`. -->
+<!-- [Cadence Suggestion] The checkHealth function incorrect uses loose equality operator, causing unexpected type coercion and potential bugs. -->
+<!-- Why: Using 'val == true' allows strings like 'true' and numbers like 1 to be considered true, leading to unintended health status values in the fullstack application. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
