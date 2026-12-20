@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Fix loose equality operator and TypeScript any type in health check utility -->
-<!-- Why: The use of loose equality (== true) is a logic and edge-case risk in JavaScript/TypeScript as it leads to type coercion issues (e.g., truthy values). Additionally, using 'any' type defeats TypeScript's type safety. The input should strictly be a boolean. -->
+<!-- [Cadence Suggestion] Fix loose equality check and overly broad type in health check utility -->
+<!-- Why: The function uses loose equality (`== true`), which can cause unexpected coercion bugs with truthy values (e.g., numbers like `1`, non-empty strings, or objects). Furthermore, accepting `any` reduces type safety. It should be refactored to use strict equality or boolean coercion against boolean inputs. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
