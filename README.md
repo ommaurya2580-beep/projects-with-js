@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Using loose equality `==` instead of strict equality `===` introduces risk of unexpected type coercion. Additionally, the function signature uses `any`, which is unsafe and lacks documentation for expected inputs. -->
-<!-- Why: The line `var status = val == true;` uses loose equality (`==`), which can lead to unintended type coercion (e.g., `1 == true` evaluates to `false`, but `true == '1'` is `true`). In a health check context, strict equality (`===`) is required to ensure only the boolean `true` is considered healthy. Furthermore, the lack of JSDoc and the use of `any` type reduce code clarity and safety. -->
+<!-- [Cadence Suggestion] Type safety and logic flaw in health check function -->
+<!-- Why: Using `val == true` allows for loose type coercion (e.g., `val == true` will be true for `val = 'true'` or `val = 1`), which is error-prone and defeats the purpose of a strict health check. Additionally, the function lacks proper TypeScript typing and documentation. The use of `var` instead of `const` is also a minor code quality issue. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
