@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] The code uses loose equality (==) to compare 'val' with 'true', which can lead to unexpected behavior. Additionally, the function lacks proper type safety, as 'val' is defined as 'any', and there is no guard against undefined/null values. -->
-<!-- Why: Using loose equality (==) can cause unintended type coercion. For example, if 'val' is a truthy non-boolean value (e.g., 1, 'true', or an object), 'val == true' will return 'false', which might not be the intended behavior. Additionally, the use of 'any' for the parameter type bypasses TypeScript's type checking, reducing code safety. -->
+<!-- [Cadence Suggestion] Fix loose equality comparison and non-standard TypeScript code in README.md -->
+<!-- Why: The provided code snippet uses loose equality (`== true`), which can cause unexpected boolean coercions for truthy values, and relies on outdated `var` declarations. Furthermore, the repository's README should not contain raw uncompiled or invalid TypeScript snippets without proper context. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
