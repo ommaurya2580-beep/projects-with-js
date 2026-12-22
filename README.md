@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Identified a type-coercion and potential runtime crash risk in the `checkHealth` function. -->
-<!-- Why: The function uses loose equality (`==`), which can lead to unexpected type coercion. More critically, if `val` is `null` or `undefined`, strict comparison with `true` would evaluate to `false` safely, but the loose `==` is fragile. However, to introduce a concrete logic/value risk, consider that `checkHealth([])` evaluated loosely (`[] == true`) returns `false`, but if `val` was a truthy object, the behavior differs. The primary concrete flaw is the use of `==` instead of `===` in TypeScript where static typing should be established. While the current loose logic technically avoids runtime exceptions for primitives, it fails to guarantee the boolean nature of `status` cleanly and allows non-boolean falsy objects to pass if the logic were inverted or relied upon loosely elsewhere. A concrete risk: if `val` is explicitly typed in the interface as `any` but accessed in a context where `null` is thrown, the `==` comparison hides the type mismatch. -->
+<!-- [Cadence Suggestion] Using loose equality in a type-unsafe manner -->
+<!-- Why: The function uses loose equality (==), which can lead to unexpected type coercion. For example, checkHealth(1) would return true, which might not be intended. Strict equality (===) ensures only the boolean true is considered. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
