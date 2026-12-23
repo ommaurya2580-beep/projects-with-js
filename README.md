@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Refactor the health check function to use strict equality and modern syntax. -->
-<!-- Why: The original implementation used `var` and loose equality `==`, which can incorrectly treat non‑boolean truthy values (e.g., 1, 'true') as healthy. Using `===` and `const` ensures the function only returns `true` for a literal `true` value and follows current best practices. -->
+<!-- [Cadence Suggestion] Incorrect README content and language mismatch with codebase implementation -->
+<!-- Why: The file contains Markdown/documentation content about a TypeScript function 'checkHealth', but the actual codebase provides the TypeScript function itself instead of a README document. Furthermore, using loose equality (== true) is an anti-pattern when compared to strict boolean checks. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
