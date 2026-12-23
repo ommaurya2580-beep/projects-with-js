@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] checkHealth incorrectly casts any value to boolean using loose equality, e.g., non-empty strings or objects become truthy and are interpreted as true, leading to false positives. -->
-<!-- Why: Using `val == true` applies loose type coercion, so values like "false", 1, or {} will be compared as true, incorrectly marking the system as healthy when it isn't. -->
+<!-- [Cadence Suggestion] Loose equality and lack of type validation in health check function -->
+<!-- Why: The function uses loose equality (==) which can lead to unexpected type coercion behavior. For example, in JavaScript, false == 0 evaluates to true, which is not the intended behavior for a health check. Also, the parameter is typed as any, which allows any value to be passed in, and the function does not handle cases where val is undefined or null. The correct approach would be to use strict equality (===) and ensure the function is robust against undefined or null inputs. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
