@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Type coercion issue in `checkHealth` function -->
-<!-- Why: The use of `==` instead of `===` leads to unintended type coercion. For example, `val == true` will return `true` for numeric `1`, which is not desired in a strict type-check context. If the intent is to strictly accept only boolean `true`, strict equality should be used. -->
+<!-- [Cadence Suggestion] Fix health check logic and add TypeScript type safety -->
+<!-- Why: The function uses loose equality (`== true`) which can lead to unexpected type coercion bugs, and uses `any` instead of a strict boolean or unknown type. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
