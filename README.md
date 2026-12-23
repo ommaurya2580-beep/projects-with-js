@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Fix loose equality comparison and non-standard TypeScript code in README.md -->
-<!-- Why: The provided code snippet uses loose equality (`== true`), which can cause unexpected boolean coercions for truthy values, and relies on outdated `var` declarations. Furthermore, the repository's README should not contain raw uncompiled or invalid TypeScript snippets without proper context. -->
+<!-- [Cadence Suggestion] checkHealth incorrectly casts any value to boolean using loose equality, e.g., non-empty strings or objects become truthy and are interpreted as true, leading to false positives. -->
+<!-- Why: Using `val == true` applies loose type coercion, so values like "false", 1, or {} will be compared as true, incorrectly marking the system as healthy when it isn't. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
