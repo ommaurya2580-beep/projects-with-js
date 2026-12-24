@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Fix health check function logic and type safety in TypeScript -->
-<!-- Why: The provided code uses loose equality (== true) which can lead to unexpected type coercion and edge cases. Furthermore, using 'any' bypasses TypeScript's type safety, and the file context mentions a markdown file while the code is TypeScript, suggesting an integration or snippet documentation issue. -->
+<!-- [Cadence Suggestion] Type safety and logic risk in health check -->
+<!-- Why: The use of `any` and `==` introduces potential type coercion issues and lacks type safety. Additionally, the health check only performs a strict boolean check, which may not represent actual service health in a fullstack context. Consider a more robust approach with proper typing and validation. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
