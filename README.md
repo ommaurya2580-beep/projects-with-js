@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Identified logic flaw in `checkHealth` function which incorrectly evaluates health status due to loose equality comparison. -->
-<!-- Why: Using `val == true` in TypeScript/JavaScript is risky and incorrect for health checks. It triggers type coercion, meaning non-boolean truthy values (like non-empty strings or numbers) will also evaluate to true, leading to inaccurate health status reporting. Additionally, the use of `var` instead of `const` or `let` and the lack of proper typing (`val: any`) contribute to potential maintenance and security risks in a fullstack environment. -->
+<!-- [Cadence Suggestion] The function `checkHealth` is expected in README context or a legacy utilities file, but `val == true` introduces a falsy risk if `val` is `1` (falsy in JS), or if `val` is a non-boolean truthy value. However, in strict typing context (TypeScript), `val` is `any`, and `== true` is a loose equality that triggers implicit type coercion, creating bugs when `val` is `1` (naturally expected to be `true` in health checks). The correct approach is to explicitly check `val === true` to prevent coercion. -->
+<!-- Why: Using `== true` performs type coercion and can lead to unexpected truthy/falsy behavior. For example, if `val` is `1`, `val == true` returns `true`, which might not be intended. To avoid this, use strict equality `=== true` to ensure only a boolean `true` returns `true`. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
