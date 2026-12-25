@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] checkHealth is not strictly checking for true, which could lead to unintended behavior with truthy values like '1', 'true', or non-booleans. -->
-<!-- Why: Using '== true' allows non-boolean values such as 1 or 'true' to be interpreted as true, which is a risk for unintended behavior. Strict equality '=== true' should be used to ensure only the boolean true passes. -->
+<!-- [Cadence Suggestion] Fix health check logic for non-boolean truthy values and use strict equality -->
+<!-- Why: The function uses loose equality (== true) which fails for truthy values that are not strictly boolean true (e.g., boolean values from API responses or truthy numbers/strings). Additionally, the provided code snippet does not match a README.md file, but rather a TypeScript utility function, and needs a strict type-safe implementation. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
