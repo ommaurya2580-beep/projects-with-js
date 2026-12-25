@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Identified a logic flaw in the `checkHealth` function where the loose equality operator (`==`) is used instead of strict equality (`===`). This can lead to unexpected type coercion, causing true health checks to misreport as healthy when passed truthy but non-boolean values. -->
-<!-- Why: Using `==` in `val == true` allows implicit type casting in JavaScript/TypeScript. For instance, if `val` is the string `"true"`, the number `1`, or another truthy type, the expression will evaluate to `true`, which is incorrect for a strict health check where only `true` should be considered healthy. This introduces a subtle bug. -->
+<!-- [Cadence Suggestion] The `checkHealth` function is in `README.md` context, indicating missing documentation for a utility function, and it uses `val == true` which is type-unsafe and could lead to unexpected behavior with falsy values other than `false`. -->
+<!-- Why: Using `==` with `true` is a type-unsafe comparison that may not behave as expected for complex inputs. This is a critical missing documentation and type safety issue for a utility function that is likely intended to verify healthiness of a value. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
