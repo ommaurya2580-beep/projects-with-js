@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Implement type-safe boolean health check instead of loose equality -->
-<!-- Why: The original implementation uses loose equality (`== true`), which is prone to edge cases with truthy values (e.g., `1`, `'true'`, `{}`), violating strict type safety practices. -->
+<!-- [Cadence Suggestion] No static bugs found in README.md -->
+<!-- Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
