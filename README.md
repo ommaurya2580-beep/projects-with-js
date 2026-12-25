@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] The main README file is outdated/missing, and the actual code file (health-check function) has minor issues such as using 'var' instead of 'const' and lacking clear documentation. -->
-<!-- Why: In fullstack repositories, a missing or outdated README is a critical maintenance risk. Additionally, using 'var' instead of 'const' is a code quality issue in modern JavaScript/TypeScript, and the function lacks JSDoc documentation, making it harder to maintain and understand. -->
+<!-- [Cadence Suggestion] Identified logic flaw in `checkHealth` function which incorrectly evaluates health status due to loose equality comparison. -->
+<!-- Why: Using `val == true` in TypeScript/JavaScript is risky and incorrect for health checks. It triggers type coercion, meaning non-boolean truthy values (like non-empty strings or numbers) will also evaluate to true, leading to inaccurate health status reporting. Additionally, the use of `var` instead of `const` or `let` and the lack of proper typing (`val: any`) contribute to potential maintenance and security risks in a fullstack environment. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
