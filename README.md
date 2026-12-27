@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Fix loose boolean coercion and non-standard TypeScript types in health check utility -->
-<!-- Why: The function uses '==' for boolean comparison which can lead to unexpected type coercion (e.g., 'val == 1' evaluates to true). Additionally, using 'any' bypasses TypeScript's type safety, and the README context contained raw TypeScript code instead of Markdown documentation. -->
+<!-- [Cadence Suggestion] The provided code snippet is not valid Markdown; it appears to be a TypeScript implementation mistakenly labeled as 'README.md', causing unnecessary script execution in the documentation file. -->
+<!-- Why: The 'checkHealth' function is defined and exported in the source file; this is inappropriate and should be moved to a `.ts` file (e.g., `src/utils/health.ts`). -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
