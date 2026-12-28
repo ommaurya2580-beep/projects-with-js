@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] checkHealth uses loose equality and an unnecessary variable -->
-<!-- Why: Using == can incorrectly treat truthy values (e.g., 1, "true") as healthy; should use strict equality and remove the extra variable -->
+<!-- [Cadence Suggestion] Fix loose equality check and overly broad type in health check function -->
+<!-- Why: The function uses loose equality (== true) which can lead to unexpected type coercion issues, and uses 'any' which bypasses TypeScript's type safety. Furthermore, the provided code snippet does not match a README.md file format, indicating it likely belongs in a TypeScript utility module. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
