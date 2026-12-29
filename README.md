@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] The function uses loose equality (==) instead of strict equality (===), which can lead to unexpected type coercion issues and harder-to-debug logic errors. -->
-<!-- Why: Using '==' allows type coercion, so inputs like 'true' (a string) or 1 (a number) would be treated as truthy, which might not be the intended behavior. This reduces code reliability and can obscure bugs in larger applications. -->
+<!-- [Cadence Suggestion] README.md documents a `checkHealth` function using loose comparison and implicit boolean logic that misrepresents backend health status semantics, causing false positives for truthy non-boolean values. -->
+<!-- Why: The code snippet in the README uses `val == true` which is truthy for any non-falsy value (e.g., `"200"`, `1`), but health checks require strict boolean or specific string evaluation. This edge case risk leads to incorrect health reporting if the API returns truthy non-boolean values instead of strict booleans or expected strings. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
