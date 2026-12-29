@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Undefined behavior and type safety risk in checkHealth -->
-<!-- Why: The function checkHealth uses == (loose equality) and returns a boolean based on an any-type input. If val is e.g., "true" (a string), 1, or 0, the result can be misleading (0 == true returns false, but "true" == true returns false which may be unexpected). Also, checkHealth is used inside switch when (checkHealth(node)) which implies it's meant to test if node is a boolean, not strictly equal to true. The function may be intended to check whether a node is a boolean (typeof val === 'boolean') and return true if it is. As written, it only returns true if val is true, which means checkHealth(false) returns false, and checkHealth('true') returns false, which may not match intent. Additionally, var status is unnecessary and not strictly needed; typing with any is a risk. If the function is meant to check isBoolean, the current logic is incorrect. -->
+<!-- [Cadence Suggestion] checkHealth function uses loose equality (==) causing potential type coercion bugs and lacks JSDoc documentation -->
+<!-- Why: Using loose equality (val == true) in TypeScript can lead to unintended type coercion. For example, '1' == true evaluates to true, but '0' == true evaluates to false, while '0' is a valid falsy boolean value in many contexts. Strict equality (===) should be used for explicit boolean checks. Additionally, the function lacks JSDoc documentation for its types and behavior. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
