@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] README.md documents a `checkHealth` function using loose comparison and implicit boolean logic that misrepresents backend health status semantics, causing false positives for truthy non-boolean values. -->
-<!-- Why: The code snippet in the README uses `val == true` which is truthy for any non-falsy value (e.g., `"200"`, `1`), but health checks require strict boolean or specific string evaluation. This edge case risk leads to incorrect health reporting if the API returns truthy non-boolean values instead of strict booleans or expected strings. -->
+<!-- [Cadence Suggestion] Loose type comparison in `checkHealth` can lead to unexpected true values for truthy non-boolean inputs. -->
+<!-- Why: The use of `val == true` instead of `val === true` allows coercion, so inputs like `1`, `"true"`, or empty objects may be treated as `true` unintentionally. Use strict equality for precise boolean checks. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
