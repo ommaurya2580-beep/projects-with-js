@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Function `checkHealth` uses loose equality (`==`) instead of strict equality (`===`) and incorrectly evaluates boolean status. -->
-<!-- Why: Using `==` may lead to unexpected behavior due to type coercion. For example, if `val` is a truthy non-boolean value like `1` or a non-empty string, `val == true` will incorrectly return `true`. The function should explicitly check if `val` is strictly `true` using `===`. -->
+<!-- [Cadence Suggestion] Type safety and logic flaw: Using strict equality `==` with boolean `true` after accepting `any` could introduce subtle bugs if `val` is a truthy non-boolean (e.g., string or number). -->
+<!-- Why: The `checkHealth` function uses `val == true` to determine status, which can produce incorrect results for truthy non-boolean values. Adding strict boolean validation ensures only boolean `true` returns `true`, preventing edge-case logic errors and improving clarity. Casting the val parameter to `unknown` and using `typeof` ensures safe type checking. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
