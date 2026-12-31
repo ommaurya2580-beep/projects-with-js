@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] No explicit bug found, but there is a potential logic vulnerability in health-check function. -->
-<!-- Why: Using `val == true` implicitly coerces values to a boolean before comparing. This could unexpectedly pass non-boolean values (e.g., empty strings, objects) as valid healthstatuses, risking false positives in health checks. Explicit truthiness checks would be safer. -->
+<!-- [Cadence Suggestion] Function checkHealth incorrectly coerces val in an unsafe way for non-boolean values, treating numbers and strings as boolean based on truthiness rather than strict equality, leading to incorrect validations. -->
+<!-- Why: Using 'val == true' relies on type coercion which treats non-zero numbers and non-empty strings as 'true', causing false positives in health checks where only explicit booleans should be accepted. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
