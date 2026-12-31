@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Bug found in 'README.md': The 'checkHealth' function uses loose equality ('==') with 'true', which can lead to unexpected truthy values (e.g., '1', 'true' string) passing as healthy. It should use strict equality ('===') to ensure only literal 'true' is considered healthy. -->
-<!-- Why: Using 'val == true' introduces type coercion bugs. For instance, string 'true', number 1, or non-empty strings will pass as true, which may not be intended for a health check. -->
+<!-- [Cadence Suggestion] Identified a bug in the health check function where 'val == true' is incorrect and misleading for type checking, leading to potential logical errors. -->
+<!-- Why: The function 'checkHealth' uses 'val == true', which is a loose equality check. This is problematic for several reasons: 1) It does not properly validate the type of the input, as 'val' can be of any type ('any'). 2) It can lead to unexpected results, for example, 'checkHealth("true")' would return 'true' due to type coercion, which is not the intended behavior. 3) The variable 'status' is redundant and adds unnecessary complexity. The function should strictly check for the boolean 'true' using '===', and the variable 'status' should be removed. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
