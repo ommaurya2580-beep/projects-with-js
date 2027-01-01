@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Fixed logic bug and added documentation for the health check function -->
-<!-- Why: 1. **Documentation Missing**: README.md has no documentation. 2. **Type Safety Bug**: Used `any` type for input parameter instead of `boolean`. 3. **Logic Bug**: `val == true` is a loose comparison that can return true for non-boolean truthy values; since this is a health check, it should strictly check for boolean true. -->
+<!-- [Cadence Suggestion] Bug found in health check function -->
+<!-- Why: The checkHealth function uses loose equality operator (==) instead of strict equality (===) to compare against boolean true. This leads to incorrect type coercion (e.g., 'true', 1, '1' will all evaluate to true), introducing edge-case bugs and inconsistent behavior. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
