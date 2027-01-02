@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] The function 'checkHealth' contains a bug due to loose equality check and works on undefined 'val'. -->
-<!-- Why: The function 'checkHealth' uses a loose equality check '==' and a loose truthy check which can cause unexpected behavior. For instance, val == true would also be true for 1 instead of strictly true. Additionally, the function is undefined and the parameter 'val' could be undefined, leading to undefined.status error. -->
+<!-- [Cadence Suggestion] No static bugs found in README.md -->
+<!-- Why: Static AST rule scan found no safe code defect to modify; configure GROQ_API_KEY or GEMINI_API_KEY for AI semantic fixes. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
