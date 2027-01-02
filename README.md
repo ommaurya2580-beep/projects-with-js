@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] README.md contains a minimal TypeScript function `checkHealth` that is described but not fully documented regarding its behavior, edge cases, or intended usage. -->
-<!-- Why: The file only contains a bare function without any context, usage examples, or documentation explaining what constitutes a 'healthy' state, which could lead to misuse or confusion in a fullstack repository. -->
+<!-- [Cadence Suggestion] The function `checkHealth` uses loose equality (`==`) to compare `val` with `true`, which can lead to unexpected behavior if `val` is a truthy non-boolean value (e.g., `1`, `"true"`). This is a logic/edge-case risk. -->
+<!-- Why: Loose equality (`==`) in JavaScript/TypeScript can perform type coercion, leading to unintended matches. For a health check, strict comparison (`===`) should be used to ensure only boolean `true` is considered as a valid status. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
