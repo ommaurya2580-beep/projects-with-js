@@ -1,5 +1,5 @@
-<!-- [Cadence Suggestion] Identified a type-safety and logic risk in the health check utility. -->
-<!-- Why: The function accepts 'any', leading to potential type errors, and uses loose equality ('=='), which can cause unexpected type coercion when 'val' is a truthy string or number, breaching expected boolean semantics for health statuses. -->
+<!-- [Cadence Suggestion] The function 'checkHealth' contains a bug due to loose equality check and works on undefined 'val'. -->
+<!-- Why: The function 'checkHealth' uses a loose equality check '==' and a loose truthy check which can cause unexpected behavior. For instance, val == true would also be true for 1 instead of strictly true. Additionally, the function is undefined and the parameter 'val' could be undefined, leading to undefined.status error. -->
 export function checkHealth(val: any) {
   var status = val == true;
   return status;
